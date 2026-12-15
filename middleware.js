@@ -29,5 +29,5 @@ export default function middleware(request, event) {
 }
 
 export const config = {
-  matcher: ['/', '/index.html', '/llms.txt', '/robots.txt', '/sitemap.xml'],
+  matcher: ['/', '/index.html', '/hyrox-race-stations.html', '/llms.txt', '/robots.txt', '/sitemap.xml'],
 };
