@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYROX Training Plan Generator — 4, 8 or 12 Week Plan</title>
+<meta name="description" content="Free HYROX training plan generator. Pick your weeks, level and training days to get a week-by-week plan built around the 8 km run and 8 workout stations, plus a finish-time estimator.">
+<link rel="canonical" href="https://hyrox-training-plan.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HYROX Training Plan Generator — 4, 8 or 12 Week Plan">
+<meta property="og:description" content="Build a week-by-week HYROX training plan around the 8 km run and 8 stations. Free, no sign-up.">
+<meta property="og:image" content="https://hyrox-training-plan.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','G-XXXXXXXXXX');
+function track(n,p){try{gtag('event',n,p||{})}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname){track('outbound_click',{link_url:a.href})}});
+</script>
+<style>
+:root{--ink:#111110;--paper:#FAFAF7;--volt:#D8E021;--line:rgba(17,17,16,.16)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;gap:12px;padding:14px 0}
+.logo{width:34px;height:34px;flex:none}
+.brand{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.02em;font-size:19px;text-transform:uppercase}
+.brand span{background:var(--volt);padding:0 6px}
+.bar nav{margin-left:auto;display:flex;gap:20px;font-size:14px;font-weight:600}
+.bar nav a{color:var(--ink);text-decoration:none}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:52px 0 44px;align-items:start}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.kicker b{background:var(--ink);color:var(--volt);padding:2px 8px}
+h1{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(38px,5.4vw,62px);line-height:.98;letter-spacing:-.025em;text-transform:uppercase;margin:16px 0 18px}
+h1 .hl{background:var(--volt);padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{font-size:17px;max-width:34em}
+.lede b{font-weight:600}
+.stats{display:flex;gap:0;margin-top:28px;border:2px solid var(--ink)}
+.stat{flex:1;padding:12px 14px;border-right:2px solid var(--ink)}
+.stat:last-child{border-right:0}
+.stat .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:26px;line-height:1}
+.stat .l{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.card{border:2px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink);padding:24px}
+.card h2{font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:20px;letter-spacing:-.01em}
+.card .sub{font-size:14px;margin:6px 0 18px}
+label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;margin:16px 0 8px}
+.seg{display:flex;border:2px solid var(--ink)}
+.seg button{flex:1;background:#fff;border:0;border-right:2px solid var(--ink);padding:11px 4px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--volt)}
+.seg button:focus-visible,.go:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go{width:100%;margin-top:22px;background:var(--ink);color:var(--volt);border:2px solid var(--ink);padding:16px;font-family:Archivo,sans-serif;font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+.go:hover{background:var(--volt);color:var(--ink)}
+.splitband{background:var(--ink);color:var(--paper)}
+.splitband .wrap{display:grid;grid-template-columns:repeat(8,1fr);padding-top:0;padding-bottom:0}
+.split{padding:16px 10px 14px;border-right:1px solid rgba(250,250,247,.25)}
+.split:last-child{border-right:0}
+.split .no{font-family:'JetBrains Mono',monospace;color:var(--volt);font-weight:700;font-size:13px}
+.split .nm{font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:13.5px;line-height:1.2;margin-top:4px}
+.split .ds{font-family:'JetBrains Mono',monospace;font-size:12px;opacity:.75;margin-top:3px}
+section{padding:52px 0}
+h2.sec{font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin-bottom:10px}
+.sec-lede{max-width:46em;margin-bottom:26px}
+#planOut{display:none}
+.phase-tag{display:inline-block;background:var(--volt);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.1em;padding:2px 8px;text-transform:uppercase}
+.week{border:2px solid var(--ink);background:#fff;margin-bottom:14px}
+.week-h{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.week-h .wn{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px}
+.week-h .focus{font-size:14px;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.day{padding:14px 16px;border-right:1px solid var(--line)}
+.day:last-child{border-right:0}
+.day .dn{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.day .dt{font-family:Archivo,sans-serif;font-weight:800;font-size:15px;margin:4px 0 6px;text-transform:uppercase;line-height:1.2}
+.day p{font-size:13.5px}
+table{width:100%;border-collapse:collapse;border:2px solid var(--ink);background:#fff;font-size:15px}
+th{background:var(--ink);color:var(--paper);text-align:left;padding:12px 14px;font-family:Archivo,sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:.05em}
+td{padding:11px 14px;border-top:1px solid var(--line)}
+td.mono,th.mono{font-family:'JetBrains Mono',monospace}
+tr td:first-child{font-family:'JetBrains Mono',monospace;font-weight:700}
+.src{font-size:14px;margin-top:12px}
+.est{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+input[type=text]{width:100%;border:2px solid var(--ink);padding:13px 14px;font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;background:#fff;color:var(--ink)}
+.est-out{border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:24px;box-shadow:6px 6px 0 var(--volt)}
+.est-out .big{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(34px,4.5vw,48px);color:var(--volt);line-height:1}
+.est-out p{font-size:14px;margin-top:10px;opacity:.9}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.col{border-top:6px solid var(--volt);padding-top:16px}
+.col h3{font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:17px;margin-bottom:8px}
+.col p{font-size:15px}
+.faq{border-top:2px solid var(--ink)}
+.faq div{padding:18px 0;border-bottom:1px solid var(--line)}
+.faq h3{font-family:Archivo,sans-serif;font-weight:800;font-size:17px;margin-bottom:6px}
+.faq p{max-width:52em;font-size:15px}
+footer{background:var(--ink);color:var(--paper);padding:36px 0 44px;font-size:14px}
+footer a{color:var(--volt)}
+.foot-grid{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between}
+.disclaimer{opacity:.75;max-width:60em;margin-top:18px;font-size:13px}
+@media(max-width:860px){
+.hero,.est{grid-template-columns:1fr}
+.splitband .wrap{grid-template-columns:repeat(4,1fr)}
+.split{border-bottom:1px solid rgba(250,250,247,.25)}
+.cols{grid-template-columns:1fr}
+.bar nav{display:none}
+.day{border-bottom:1px solid var(--line)}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"HYROX Training Plan Generator","applicationCategory":"HealthApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generate a 4, 8 or 12 week HYROX training plan by level and training days, with a finish-time estimator."}
+</script>
+</head>
+<body>
+<header><div class="wrap bar">
+<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#111110"/><g fill="#FAFAF7"><rect x="6" y="10" width="3" height="28"/><rect x="12" y="10" width="3" height="28"/><rect x="18" y="10" width="3" height="28"/><rect x="24" y="10" width="3" height="28"/><rect x="30" y="10" width="3" height="28"/><rect x="36" y="10" width="3" height="28"/></g><rect x="4" y="22" width="40" height="4" fill="#D8E021"/></svg>
+<div class="brand">Split<span>Board</span> Training</div>
+<nav><a href="#generator">Plan generator</a><a href="#race">The race</a><a href="#estimator">Finish estimator</a><a href="#faq">FAQ</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+<div>
+<p class="kicker"><b>Free</b>&nbsp; No sign-up · January race season</p>
+<h1>Your HYROX training plan, <span class="hl">week by week</span></h1>
+<p class="lede"><b>HYROX is 8 km of running split into eight 1 km runs, each followed by one workout station</b> — SkiErg, sled push, sled pull, burpee broad jumps, rowing, farmers carry, sandbag lunges and wall balls. Pick your weeks, level and training days, and get a plan that builds the running engine and the station strength together.</p>
+<div class="stats">
+<div class="stat"><div class="n">8 km</div><div class="l">Total running</div></div>
+<div class="stat"><div class="n">8</div><div class="l">Stations</div></div>
+<div class="stat"><div class="n">4–12</div><div class="l">Week plans</div></div>
+</div>
+</div>
+
+<div class="card" id="generator">
+<h2>Build my plan</h2>
+<p class="sub">Three choices. The plan below updates instantly.</p>
+<label>Weeks until race day</label>
+<div class="seg" id="segWeeks" role="group" aria-label="Weeks">
+<button type="button" data-v="4" aria-pressed="false">4 wk</button>
+<button type="button" data-v="8" aria-pressed="true">8 wk</button>
+<button type="button" data-v="12" aria-pressed="false">12 wk</button>
+</div>
+<label>Your level</label>
+<div class="seg" id="segLevel" role="group" aria-label="Level">
+<button type="button" data-v="beginner" aria-pressed="true">First race</button>
+<button type="button" data-v="intermediate" aria-pressed="false">Done 1–2</button>
+<button type="button" data-v="advanced" aria-pressed="false">Chasing PB</button>
+</div>
+<label>Training days per week</label>
+<div class="seg" id="segDays" role="group" aria-label="Days per week">
+<button type="button" data-v="3" aria-pressed="false">3</button>
+<button type="button" data-v="4" aria-pressed="true">4</button>
+<button type="button" data-v="5" aria-pressed="false">5</button>
+<button type="button" data-v="6" aria-pressed="false">6</button>
+</div>
+<button class="go" id="goBtn" type="button">Generate my plan</button>
+</div>
+</div>
+
+<div class="splitband" aria-label="The eight stations in race order"><div class="wrap">
+<div class="split"><div class="no">01</div><div class="nm">SkiErg</div><div class="ds">1,000 m</div></div>
+<div class="split"><div class="no">02</div><div class="nm">Sled Push</div><div class="ds">50 m</div></div>
+<div class="split"><div class="no">03</div><div class="nm">Sled Pull</div><div class="ds">50 m</div></div>
+<div class="split"><div class="no">04</div><div class="nm">Burpee Broad Jump</div><div class="ds">80 m</div></div>
+<div class="split"><div class="no">05</div><div class="nm">Rowing</div><div class="ds">1,000 m</div></div>
+<div class="split"><div class="no">06</div><div class="nm">Farmers Carry</div><div class="ds">200 m</div></div>
+<div class="split"><div class="no">07</div><div class="nm">Sandbag Lunge</div><div class="ds">100 m</div></div>
+<div class="split"><div class="no">08</div><div class="nm">Wall Balls</div><div class="ds">100 reps</div></div>
+</div></div>
+
+<section id="planOut"><div class="wrap">
+<h2 class="sec" id="planTitle">Your plan</h2>
+<p class="sec-lede" id="planSummary"></p>
+<div id="weeks"></div>
+<p class="src">General training guidance, not coaching or medical advice. Scale loads to your ability, keep one full rest day, and stop and seek advice if anything hurts beyond normal training fatigue.</p>
+</div></section>
+
+<section id="race"><div class="wrap">
+<h2 class="sec">The race, in one table</h2>
+<p class="sec-lede">Every division runs the same 8 km and covers the same station distances — only the loads change. Sled weights include the sled itself. Loads below are the standard Open and Pro weights; always confirm against the official rulebook for your season at <a href="https://hyrox.com" rel="noopener">hyrox.com</a>.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>#</th><th>Station (after each 1 km run)</th><th class="mono">Distance</th><th class="mono">Women Open</th><th class="mono">Men Open / Women Pro</th><th class="mono">Men Pro</th></tr></thead>
+<tbody>
+<tr><td>01</td><td>SkiErg</td><td class="mono">1,000 m</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+<tr><td>02</td><td>Sled Push</td><td class="mono">50 m</td><td class="mono">102 kg</td><td class="mono">152 kg</td><td class="mono">202 kg</td></tr>
+<tr><td>03</td><td>Sled Pull</td><td class="mono">50 m</td><td class="mono">78 kg</td><td class="mono">103 kg</td><td class="mono">153 kg</td></tr>
+<tr><td>04</td><td>Burpee Broad Jump</td><td class="mono">80 m</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+<tr><td>05</td><td>Rowing</td><td class="mono">1,000 m</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+<tr><td>06</td><td>Farmers Carry</td><td class="mono">200 m</td><td class="mono">2 × 16 kg</td><td class="mono">2 × 24 kg</td><td class="mono">2 × 32 kg</td></tr>
+<tr><td>07</td><td>Sandbag Lunge</td><td class="mono">100 m</td><td class="mono">10 kg</td><td class="mono">20 kg</td><td class="mono">30 kg</td></tr>
+<tr><td>08</td><td>Wall Balls</td><td class="mono">100 reps</td><td class="mono">4 kg</td><td class="mono">6 kg</td><td class="mono">9 kg</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">Source: HYROX Singles rulebook loads as published for the current season; check the official rulebook and your race page at <a href="https://hyrox.com" rel="noopener">hyrox.com</a> before race day, as weights can change between seasons.</p>
+</div></section>
+
+<section id="estimator"><div class="wrap">
+<h2 class="sec">Finish-time estimator</h2>
+<div class="est">
+<div>
+<p class="sec-lede">Running is half the race clock for most athletes. Enter a recent honest 5 km time and we estimate your HYROX finish range: your run pace slowed for station fatigue, plus a typical station-and-transition block for your level. It is a planning estimate, not a prediction.</p>
+<label for="fiveK">Recent 5 km time (mm:ss)</label>
+<input type="text" id="fiveK" value="25:00" inputmode="numeric" autocomplete="off">
+<label>Level</label>
+<div class="seg" id="segEstLevel" role="group" aria-label="Estimator level">
+<button type="button" data-v="beginner" aria-pressed="true">First race</button>
+<button type="button" data-v="intermediate" aria-pressed="false">Done 1–2</button>
+<button type="button" data-v="advanced" aria-pressed="false">Chasing PB</button>
+</div>
+</div>
+<div class="est-out" aria-live="polite">
+<div class="big" id="estBig">1:32–1:45</div>
+<p id="estNote">Estimated finish range for a first race off a 25:00 5 km. The spread is mostly station speed and how much your run pace fades after the sled.</p>
+</div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2 class="sec">How the plan is built</h2>
+<p class="sec-lede">Three ideas do the work. Everything else is scheduling.</p>
+<div class="cols">
+<div class="col"><h3>Run tired, on purpose</h3><p>Race runs never happen fresh. From week 3 the plan pairs short runs with station work — compromised running — so your legs learn to turn over after the sled, not just on a clear road.</p></div>
+<div class="col"><h3>Stations in race order</h3><p>Simulation days rehearse stations in the exact race sequence, at growing fractions of race distance. You practise transitions and pacing, not just fitness.</p></div>
+<div class="col"><h3>Taper is part of training</h3><p>The final week cuts volume roughly in half and keeps a few sharp touches. Arriving fresh is worth more than one last hard session.</p></div>
+</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2 class="sec">Questions</h2>
+<div class="faq">
+<div><h3>How many weeks do I need to train for HYROX?</h3><p>Eight weeks is a solid block if you already run and lift. Four weeks works as a sharpen-up if your base is there. Twelve weeks suits a first race or a PB attempt, because it leaves room for a real base phase before race-specific work.</p></div>
+<div><h3>How many days a week should I train?</h3><p>Four days covers the essentials: one long run, one interval or compromised-running session, one strength-and-stations session and one simulation or engine session. Three days works if you merge strength into the simulation day. Five or six adds easy aerobic volume, not more hard days.</p></div>
+<div><h3>I don't have a sled. What do I do?</h3><p>Substitute heavy prowler work if your gym has one, or walking lunges and leg press for push strength plus rope rows or heavy sled-drag alternatives for pull. The plan notes a substitute wherever the sled appears. Practise the real sled at least twice before race day if you can find one.</p></div>
+<div><h3>What is a good HYROX finish time?</h3><p>It depends on division and field, so treat any single number with care. Use the estimator above with your own 5 km time for a personal range, then set your goal as executing even splits rather than chasing a clock you cannot control.</p></div>
+<div><h3>Is this an official HYROX plan?</h3><p>No. This is an independent training tool. HYROX is a trademark of its owner; race format details are described for training purposes. Official rules, divisions and registration live at <a href="https://hyrox.com" rel="noopener">hyrox.com</a>.</p></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="foot-grid">
+<div><strong>SplitBoard Training</strong> — free race-prep tools.</div>
+<div><a href="/privacy.html">Privacy</a> · <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></div>
+</div>
+<p class="disclaimer">Independent site, not affiliated with or endorsed by HYROX. HYROX is a trademark of HYROX World GmbH; the name is used descriptively to identify the race format this plan prepares you for. Training content is general information, not medical advice — train within your ability and consult a professional about health concerns.</p>
+</div></footer>
+
+<script>
+var state={weeks:8,level:'beginner',days:4,estLevel:'beginner'};
+function bindSeg(id,key,parse){
+  var el=document.getElementById(id);
+  el.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    el.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true');
+    state[key]=parse?parse(b.dataset.v):b.dataset.v;
+    if(id==='segEstLevel')estimate();
+  });
+}
+bindSeg('segWeeks','weeks',Number);
+bindSeg('segLevel','level');
+bindSeg('segDays','days',Number);
+bindSeg('segEstLevel','estLevel');
+
+var LV={
+ beginner:{label:'first race',run:1.0,sim:.5,note:'conservative loads, technique first'},
+ intermediate:{label:'returning racer',run:1.15,sim:.65,note:'race-weight touches from the build phase'},
+ advanced:{label:'PB attempt',run:1.3,sim:.8,note:'race weights and split targets throughout'}
+};
+function phaseOf(w,total){
+  if(w===total)return['TAPER','Race week — fresh legs, sharp touches'];
+  var r=w/total;
+  if(r<=.34)return['BASE','Build the engine and movement quality'];
+  if(r<=.72)return['BUILD','Compromised running and station strength'];
+  return['PEAK','Race simulation at growing fractions'];
+}
+function r1(x){return Math.round(x*2)/2}
+function sessions(w,total){
+  var lv=LV[state.level],ph=phaseOf(w,total)[0];
+  var prog=total===1?1:(w-1)/(total-1);
+  var longKm=r1((6+6*prog)*lv.run);
+  var simFrac=Math.min(1,lv.sim+.5*prog);
+  if(ph==='TAPER'){
+    return [
+      ['Shakeout run','20–30 min easy + 4 × 20 s strides. Nothing to prove today.'],
+      ['Station touches','1 round at 40% race distance, smooth and fast transitions.'],
+      ['Rest / mobility','Walk, stretch, sleep. Lay out race kit.'],
+      ['Race day','Even splits. First run controlled — the race starts at the sled.']
+    ];
+  }
+  var base=[
+    ['Long run',longKm+' km easy, conversational. Finish with 4 × 20 s strides.'],
+    ['Intervals','6 × 800 m at 5 km effort, 2 min jog between. Form over speed.'],
+    ['Strength + stations','Squat or leg press 4 × 6, deadlift 3 × 5, then sled push/pull practice (or heavy prowler / walking lunges) 4 × 12.5 m.'],
+    ['Simulation',Math.round(simFrac*100)+'% race simulation: run 1 km + station, in race order, stations at '+Math.round(simFrac*100)+'% distance. Practise transitions.'],
+    ['Engine builder','40 min SkiErg/row/bike alternating every 5 min, steady hard. Nasal breathing on the easy minutes.'],
+    ['Easy aerobic','35–45 min very easy run or bike + 15 min mobility. This day makes the hard days work.']
+  ];
+  if(ph==='BASE'){base[1]=['Tempo run','20 min comfortably hard inside a 40 min run. Controlled, not a race.'];
+    base[3]=['Station skills','Technique circuit: SkiErg, row, wall balls, lunges — 3 rounds, light loads, perfect reps.'];}
+  if(ph==='PEAK'){base[1]=['Compromised running','4 rounds: 1 km run at race effort + 25 m sled push (or lunges) + 20 wall balls. Short rest, race rhythm.'];}
+  var order={3:[0,3,2],4:[0,1,2,3],5:[0,1,2,3,5],6:[0,1,2,3,4,5]}[state.days];
+  return order.map(function(i){return base[i]});
+}
+function generate(){
+  var total=state.weeks,lv=LV[state.level];
+  document.getElementById('planTitle').textContent='Your '+total+'-week plan';
+  document.getElementById('planSummary').textContent='For a '+lv.label+', '+state.days+' days a week: '+lv.note+'. Rest days sit between sessions — spread them out, keep the long run and simulation on separate days, and never stack two hard days back to back.';
+  var html='';
+  for(var w=1;w<=total;w++){
+    var ph=phaseOf(w,total),ss=sessions(w,total);
+    html+='<div class="week"><div class="week-h"><span class="wn">W'+String(w).padStart(2,'0')+'</span><span class="phase-tag">'+ph[0]+'</span><span class="focus">'+ph[1]+'</span></div><div class="days">';
+    ss.forEach(function(s,i){html+='<div class="day"><div class="dn">Day '+(i+1)+'</div><div class="dt">'+s[0]+'</div><p>'+s[1]+'</p></div>'});
+    html+='</div></div>';
+  }
+  document.getElementById('weeks').innerHTML=html;
+  var out=document.getElementById('planOut');out.style.display='block';
+  track('calculate',{tool:'hyrox_plan',weeks:total,level:state.level,days:state.days});
+  out.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('goBtn').addEventListener('click',generate);
+
+function fmt(min){var h=Math.floor(min/60),m=Math.round(min%60);if(m===60){h++;m=0}return h+':'+String(m).padStart(2,'0')}
+function estimate(){
+  var v=document.getElementById('fiveK').value.trim(),m=v.match(/^(\d{1,2}):([0-5]\d)$/);
+  var big=document.getElementById('estBig'),note=document.getElementById('estNote');
+  if(!m){big.textContent='—';note.textContent='Enter your 5 km time as mm:ss, for example 25:00.';return}
+  var five=Number(m[1])+Number(m[2])/60;
+  var pace=five/5;
+  var fade={beginner:1.18,intermediate:1.12,advanced:1.07}[state.estLevel];
+  var station={beginner:[38,48],intermediate:[30,38],advanced:[23,29]}[state.estLevel];
+  var runTotal=pace*fade*8;
+  var lo=runTotal+station[0],hi=runTotal+station[1];
+  big.textContent=fmt(lo)+'–'+fmt(hi);
+  note.textContent='Estimated finish range for a '+LV[state.estLevel].label+' off a '+v+' 5 km: about '+fmt(runTotal)+' of running at faded race pace plus '+station[0]+'–'+station[1]+' min of stations and transitions.';
+}
+document.getElementById('fiveK').addEventListener('input',estimate);
+estimate();
+</script>
+</body>
+</html>
