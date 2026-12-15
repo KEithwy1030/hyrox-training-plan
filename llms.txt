@@ -5,3 +5,8 @@
 HYROX is 8 km of running split into eight 1 km runs, each followed by one workout station: SkiErg 1,000 m, sled push 50 m, sled pull 50 m, burpee broad jump 80 m, rowing 1,000 m, farmers carry 200 m, sandbag lunge 100 m, wall balls 100 reps. Station loads vary by division (Women Open, Men Open / Women Pro, Men Pro).
 
 Independent site, not affiliated with HYROX. Official rules at hyrox.com.
+
+## Pages
+
+- [HYROX Training Plan Generator](https://hyrox-training-plan-lemon.vercel.app/): 4, 8 or 12 week plan generator and finish-time estimator.
+- [HYROX Race Stations Explained](https://hyrox-training-plan-lemon.vercel.app/hyrox-race-stations.html): all 8 stations in race order with distances, reps and division loads.
