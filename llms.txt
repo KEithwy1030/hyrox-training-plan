@@ -8,5 +8,5 @@ Independent site, not affiliated with HYROX. Official rules at hyrox.com.
 
 ## Pages
 
-- [HYROX Training Plan Generator](https://hyrox-training-plan-lemon.vercel.app/): 4, 8 or 12 week plan generator and finish-time estimator.
-- [HYROX Race Stations Explained](https://hyrox-training-plan-lemon.vercel.app/hyrox-race-stations.html): all 8 stations in race order with distances, reps and division loads.
+- [HYROX Training Plan Generator](https://hyrox-training-plan-sepia.vercel.app/): 4, 8 or 12 week plan generator and finish-time estimator.
+- [HYROX Race Stations Explained](https://hyrox-training-plan-sepia.vercel.app/hyrox-race-stations.html): all 8 stations in race order with distances, reps and division loads.
