@@ -10,3 +10,4 @@ Independent site, not affiliated with HYROX. Official rules at hyrox.com.
 
 - [HYROX Training Plan Generator](https://hyrox-training-plan-sepia.vercel.app/): 4, 8 or 12 week plan generator and finish-time estimator.
 - [HYROX Race Stations Explained](https://hyrox-training-plan-sepia.vercel.app/hyrox-race-stations.html): all 8 stations in race order with distances, reps and division loads.
+- [HYROX Station Weights by Division](https://hyrox-training-plan-sepia.vercel.app/hyrox-station-weights.html): sled, carry, lunge and wall ball loads for Open, Pro, Doubles and Relay in kg and lb.
